@@ -91,6 +91,6 @@ public async Task GetAllProducts_ReturnsOkAndProductList()
 
     Assert.NotNull(products);
     Assert.NotEmpty(products);
-    Assert.Contains(products, p => p.Name == "Ecran 27 pouces");
+    Assert.Contains(products, p => p.Name == "Souris sans fil");
 }
 }
