@@ -43,7 +43,13 @@ jobs:
       with:
         name: unit-test-results
         path: ./TestResults/UnitTests/*.trx
-
+    - name: Publish Unit Tests Summary
+      uses: dorny/test-reporter@v1
+      if: always()
+      with:
+        name: 'Report - Unit Tests'
+        path: './TestResults/UnitTests/*.trx'
+        reporter: dotnet-trx
   # JOB 2: Integration Tests with SQL Server
   integration-test:
     name: Integration Tests (SQL Server)
@@ -97,3 +103,10 @@ jobs:
       with:
         name: integration-test-results
         path: ./TestResults/IntegrationTests/*.trx
+    - name: Publish Integration Tests Summary
+      uses: dorny/test-reporter@v1
+      if: always()
+      with:
+        name: 'Report - Integration Tests'
+        path: './TestResults/IntegrationTests/*.trx'
+        reporter: dotnet-trx
